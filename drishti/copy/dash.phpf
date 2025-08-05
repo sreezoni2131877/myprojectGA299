@@ -1,0 +1,53 @@
+<?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+    exit();
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Drishti - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Top Bar with Logout -->
+  <div class="flex items-center justify-between bg-white px-6 py-4 shadow">
+    <h1 class="text-2xl font-bold text-gray-700">Drishti Dashboard</h1>
+    <form action="logout.php" method="post">
+      <button type="submit" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition">
+        Logout
+      </button>
+    </form>
+  </div>
+
+  <!-- Main Content -->
+  <div class="p-6">
+    <h2 class="text-xl font-semibold mb-4 text-gray-800">
+      Welcome, <?php echo htmlspecialchars($_SESSION['username']); ?>!
+    </h2>
+
+    <!-- Camera View Section -->
+    <div class="rounded-lg border border-gray-300 p-4 bg-white shadow">
+      <h3 class="text-lg font-medium mb-2">Camera View</h3>
+      <video id="camera" width="640" height="480" autoplay class="rounded-md border"></video>
+    </div>
+  </div>
+
+  <!-- Camera Access Script -->
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(function(stream) {
+        document.getElementById('camera').srcObject = stream;
+      })
+      .catch(function(error) {
+        console.error("Error accessing the camera: ", error);
+      });
+  </script>
+
+</body>
+</html>
